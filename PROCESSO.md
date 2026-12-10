@@ -98,6 +98,12 @@ Sem teste ainda: geração do `.env`, escuta em 127.0.0.1 e atributos do cookie 
 - **Tropeço evitado:** com o zod 4, mudar a etapa zerava o valor do negócio. O teste falhou e a API foi corrigida.
 - **Verificação:** testes, typecheck, build, `npm audit` sem alertas e a tela no navegador.
 
+## 2026-12-10 — Edição de contato
+- **Pergunta:** "o projeto já está pronto?". O agente listou as faltas e sugeriu a edição de contato.
+- **Pedido:** "pode adicionar a edição de contato".
+- **Agente:** reaproveitou o formulário, no padrão da tela de empresas.
+- **Verificação:** teste novo do cliente de API, typecheck, build e, no navegador, edição de um telefone.
+
 ## Como trabalhamos daqui em diante
 1. Plano curto antes de cada tarefa, aprovado pela pessoa.
 2. Um commit por tarefa, dizendo como foi verificado.

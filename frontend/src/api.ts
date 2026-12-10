@@ -39,6 +39,7 @@ export const api = {
   deleteCompany: (id: number) => req<void>(`/companies/${id}`, { method: "DELETE" }),
   contacts: () => req<Contact[]>("/contacts"),
   createContact: (c: Partial<Contact>) => req<Contact>("/contacts", { method: "POST", body: JSON.stringify(c) }),
+  updateContact: (id: number, c: Partial<Contact>) => req<Contact>(`/contacts/${id}`, { method: "PATCH", body: JSON.stringify(c) }),
   deleteContact: (id: number) => req<void>(`/contacts/${id}`, { method: "DELETE" }),
   importContacts: (csv: string) => req<ImportResult>("/contacts/import", { method: "POST", body: JSON.stringify({ csv }) }),
   deals: () => req<Deal[]>("/deals"),

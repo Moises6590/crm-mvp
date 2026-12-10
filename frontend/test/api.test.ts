@@ -69,3 +69,14 @@ test("sair encerra a sessão e avisa o app", async (t) => {
   await assert.rejects(api.contacts(), /401/);
   assert.equal(expired, 1);
 });
+
+test("editar contato: troca dados e remove a empresa", async (t) => {
+  await start(t);
+
+  const edited = await api.updateContact(1, { name: "Ana Teste", phone: null, company_id: null });
+  assert.equal(edited.name, "Ana Teste");
+  assert.equal(edited.phone, null);
+  assert.equal(edited.company_id, null);
+  assert.equal(edited.email, "ana@acme.example"); // campo não enviado continua igual
+  await assert.rejects(api.updateContact(1, { email: "invalido" }), /400/);
+});

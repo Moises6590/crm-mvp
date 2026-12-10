@@ -6,7 +6,7 @@ Todos os dados são fictícios. É um projeto de demonstração para rodar na pr
 ## O que faz
 - Funil de vendas com arrastar e soltar entre etapas
 - Detalhe do negócio com histórico de atividades
-- Contatos, com busca e importação por CSV
+- Contatos, com busca, edição e importação por CSV
 - Empresas (criar, editar, excluir)
 - Login com sessão
 
@@ -82,5 +82,4 @@ Fastify, zod e SQLite (`node:sqlite`) no backend; React, Vite e TypeScript no fr
 ## Limitações conhecidas
 - Um único usuário de demonstração, sem cadastro
 - Excluir não pede confirmação
-- Contato existente não pode ser editado
 - Importar de novo linhas sem e-mail duplica os contatos

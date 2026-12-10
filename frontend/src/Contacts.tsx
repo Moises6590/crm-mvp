@@ -25,6 +25,7 @@ export function Contacts() {
   const [q, setQ] = useState("");
   const [form, setForm] = useState({ name: "", email: "", phone: "", companyId: "" });
   const [error, setError] = useState("");
+  const [editingId, setEditingId] = useState<number | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const [importing, setImporting] = useState(false);
   const [result, setResult] = useState<ImportResult | null>(null);
@@ -36,12 +37,26 @@ export function Contacts() {
   const companyName = (id: number | null) => companies.find((c) => c.id === id)?.name ?? "—";
   const shown = contacts.filter((c) => `${c.name} ${c.email ?? ""}`.toLowerCase().includes(q.toLowerCase()));
 
-  async function add(e: React.FormEvent) {
+  function reset() {
+    setForm({ name: "", email: "", phone: "", companyId: "" });
+    setEditingId(null);
+    setError("");
+  }
+
+  function edit(c: Contact) {
+    setForm({ name: c.name, email: c.email ?? "", phone: c.phone ?? "", companyId: c.company_id === null ? "" : String(c.company_id) });
+    setEditingId(c.id);
+    setError("");
+  }
+
+  async function save(e: React.FormEvent) {
     e.preventDefault();
     setError("");
     try {
-      await api.createContact({ name: form.name, email: form.email || null, phone: form.phone || null, company_id: form.companyId ? Number(form.companyId) : null });
-      setForm({ name: "", email: "", phone: "", companyId: "" });
+      const data = { name: form.name, email: form.email || null, phone: form.phone || null, company_id: form.companyId ? Number(form.companyId) : null };
+      if (editingId === null) await api.createContact(data);
+      else await api.updateContact(editingId, data);
+      reset();
       load();
     } catch { setError("Dados inválidos (nome obrigatório, e-mail válido)."); }
   }
@@ -63,7 +78,7 @@ export function Contacts() {
 
   return (
     <section>
-      <form className="row" onSubmit={add}>
+      <form className="row" onSubmit={save}>
         <input placeholder="Nome" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
         <input placeholder="E-mail" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
         <input placeholder="Telefone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
@@ -71,7 +86,8 @@ export function Contacts() {
           <option value="">Sem empresa</option>
           {companies.map((co) => <option key={co.id} value={co.id}>{co.name}</option>)}
         </select>
-        <button type="submit">Adicionar</button>
+        <button type="submit">{editingId === null ? "Adicionar" : "Salvar"}</button>
+        {editingId !== null && <button type="button" className="ghost" onClick={reset}>Cancelar</button>}
       </form>
       {error && <p className="err">{error}</p>}
       <div className="import">
@@ -99,7 +115,10 @@ export function Contacts() {
           {shown.map((c) => (
             <tr key={c.id}>
               <td>{c.name}</td><td>{c.email ?? "—"}</td><td>{c.phone ?? "—"}</td><td>{companyName(c.company_id)}</td>
-              <td><button className="ghost" onClick={() => api.deleteContact(c.id).then(load)}>Excluir</button></td>
+              <td>
+                <button type="button" className="ghost edit" onClick={() => edit(c)}>Editar</button>
+                <button type="button" className="ghost" onClick={() => api.deleteContact(c.id).then(() => { if (c.id === editingId) reset(); load(); })}>Excluir</button>
+              </td>
             </tr>
           ))}
         </tbody>
