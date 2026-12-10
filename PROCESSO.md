@@ -5,6 +5,10 @@ como foi verificado e o que deu errado. A pessoa decide e aprova; o agente execu
 
 O MVP inicial (API, funil e contatos) já estava nos primeiros commits, antes deste diário.
 
+> **Como ler:** cada bloco é uma etapa. "Pedido" é o que a pessoa escreveu, "Agente" é o que a
+> inteligência artificial fez, "Verificação" é como se conferiu e "Tropeço" é o que deu errado.
+> Os termos técnicos estão no glossário do [README](README.md#glossário).
+
 ## 2026-12-10 — Retomada do projeto
 - **Pedido:** abrir o arquivo compactado do projeto e continuar a partir dele.
 - **Agente:** extraiu, leu `CONTEXTO.md` e `CLAUDE.md`, instalou as dependências.
@@ -114,6 +118,11 @@ Sem teste ainda: geração do `.env`, escuta em 127.0.0.1 e atributos do cookie 
   com o mouse.
 - **Tropeços:** as worktrees nasceram um commit atrás e os dois avançaram a própria branch. A ferramenta de
   escrita recusou ao A6 a pasta de rascunho indicada, e ele gravou o arquivo temporário pelo terminal.
+
+## 2026-12-10 — Explicações para quem lê
+- **Pedido:** ao publicar, deixar as explicações mais mastigadas para quem for ler.
+- **Agente:** reescreveu o README em linguagem simples, com imagens das telas, passo a passo, soluções para
+  problemas comuns e glossário.
 
 ## Como trabalhamos daqui em diante
 1. Plano curto antes de cada tarefa, aprovado pela pessoa.
