@@ -11,7 +11,9 @@ Todos os dados são fictícios. É um projeto de demonstração para rodar na pr
 - Login com sessão
 
 ## Como rodar
-Precisa do [Node.js](https://nodejs.org) 22.13 ou mais novo.
+Precisa do [Node.js](https://nodejs.org) 22.13 ou mais novo (confira com `node -v`).
+
+Abra o terminal na pasta do projeto (a que tem o `package.json`) e instale:
 
 ```
 npm install
@@ -28,6 +30,8 @@ npm run dev:web
 ```
 
 Abra http://localhost:5173.
+
+A API usa a porta 3001 e a tela, a 5173. Se aparecer erro de porta em uso, feche a outra janela que está rodando o projeto.
 
 ### Login
 Na primeira execução, a API cria o arquivo `backend/.env` com o e-mail e uma senha aleatória. Use esses dados para entrar.
@@ -51,6 +55,11 @@ npm test
 npm run typecheck
 npm run build
 ```
+Os três devem terminar sem erro. O aviso `ExperimentalWarning` do SQLite é normal.
+O `npm install` pode avisar sobre vulnerabilidades em dependências; elas ainda não foram analisadas.
+
+## API
+A entrada é `POST /login` com `{"email": "...", "password": "..."}`. A sessão vai num cookie, e as demais rotas (exceto `/health` e `/logout`) exigem esse cookie.
 
 ## Como foi desenvolvido
 A pessoa decide e aprova; o agente executa, testa e relata, inclusive o que deu errado.

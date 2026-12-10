@@ -82,6 +82,15 @@ Sem teste ainda: geração do `.env`, escuta em 127.0.0.1 e atributos do cookie 
 - **Tropeço:** os agentes dividem a mesma pasta de rascunho, e o A3 chegou a executar um script que não era
   dele. O script falhou antes de alterar qualquer coisa. Da próxima vez, cada agente recebe a própria pasta.
 
+## 2026-12-10 — Tarefa 6: README e subagente A4 (Haiku)
+- **Pedido:** "sim, escreve o README e chama o A4, mas não publique meu email pessoal".
+- **E-mail:** antes de qualquer publicação, o histórico foi reescrito para usar o endereço privado do GitHub.
+  Os arquivos ficaram idênticos; os códigos dos commits mudaram.
+- **A4:** clonou o projeto numa pasta própria e seguiu só o README: instalação, testes, typecheck, build,
+  API em outra porta, login e importação. Tudo funcionou. Não testou a tela.
+- **Aceito:** pasta do terminal, `node -v`, portas, avisos esperados e a rota de login.
+- **Descartado:** ensinar a trocar a porta, porque o proxy da tela é fixo na 3001; o local do `.env` já estava escrito.
+
 ## Como trabalhamos daqui em diante
 1. Plano curto antes de cada tarefa, aprovado pela pessoa.
 2. Um commit por tarefa, dizendo como foi verificado.
