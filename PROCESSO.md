@@ -104,6 +104,17 @@ Sem teste ainda: geração do `.env`, escuta em 127.0.0.1 e atributos do cookie 
 - **Agente:** reaproveitou o formulário, no padrão da tela de empresas.
 - **Verificação:** teste novo do cliente de API, typecheck, build e, no navegador, edição de um telefone.
 
+## 2026-12-10 — Visual empresarial: subagentes A5 e A6 (Sonnet)
+- **Pedido:** analisar o design, deixar o visual mais empresarial, usar subagentes e animar o fundo do login.
+- **Divisão:** o agente principal criou a base (cores, botões, menu lateral) e as telas de contatos e
+  empresas; A5 fez funil e detalhe; A6 fez o login. Cada um com seu arquivo de estilo, para evitar conflito.
+- **Integração:** dois merges sem conflito; testes, typecheck e build.
+- **Achado no navegador:** a quinta coluna do funil ficava cortada em 1280 px; largura mínima reduzida.
+- **Não verificado:** tela estreita no navegador, animação em movimento, uso de processador e arrasto
+  com o mouse.
+- **Tropeços:** as worktrees nasceram um commit atrás e os dois avançaram a própria branch. A ferramenta de
+  escrita recusou ao A6 a pasta de rascunho indicada, e ele gravou o arquivo temporário pelo terminal.
+
 ## Como trabalhamos daqui em diante
 1. Plano curto antes de cada tarefa, aprovado pela pessoa.
 2. Um commit por tarefa, dizendo como foi verificado.

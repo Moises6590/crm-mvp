@@ -16,7 +16,7 @@
 .stats dt { color: var(--muted); font-size: 13px; }
 .stats dd { margin: 4px 0 0; font-size: 22px; font-weight: 600; overflow-wrap: anywhere; }
 
-.board { display: grid; grid-template-columns: repeat(5, minmax(190px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(160px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 8px; }
 .col { background: #edf0f5; border: 1px solid var(--border); border-top: 3px solid var(--stage); border-radius: var(--radius); padding: 10px; min-height: 200px; }
 .col.over { background: #dbe4fb; outline: 2px dashed var(--primary); outline-offset: -2px; }
 .col-head { margin-bottom: 10px; }
