@@ -1,0 +1,14 @@
+.board { display: grid; grid-template-columns: repeat(5, minmax(180px, 1fr)); gap: 12px; overflow-x: auto; }
+.col { background: #e9ecf2; border-radius: 8px; padding: 10px; min-height: 200px; }
+.col h3 { margin: 0 0 10px; font-size: 14px; display: flex; flex-direction: column; }
+.col.over { background: #dbe4fb; outline: 2px dashed var(--primary); outline-offset: -2px; }
+.col small { color: var(--muted); font-weight: 400; }
+.card { background: var(--surface); border-radius: 6px; padding: 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); cursor: grab; }
+.detail { max-width: 720px; }
+.back { margin-bottom: 12px; }
+.detail h2 { margin: 0 0 8px; }
+.meta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 24px; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 2px solid var(--border); }
+.timeline li { background: var(--surface); border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; }
+.timeline small { color: var(--muted); margin-left: 8px; }
+.timeline p { margin: 6px 0 0; white-space: pre-wrap; }

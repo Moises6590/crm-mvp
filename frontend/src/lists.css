@@ -1,0 +1,10 @@
+.search { width: 100%; margin-bottom: 12px; }
+.import { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.import small { color: var(--muted); }
+.failures { max-height: 200px; overflow: auto; color: var(--danger); }
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+tbody tr:hover { background: #f7f9fd; }
+.table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow-x: auto; }
+.empty { padding: 32px; text-align: center; color: var(--muted); }

@@ -1,40 +1,46 @@
+:root {
+  --navy: #0f1b33; --navy-2: #1a2a4a; --primary: #2453c9; --primary-hover: #1d44a8;
+  --bg: #f4f6fa; --surface: #fff; --border: #dde2ec; --text: #172033; --muted: #5d6880;
+  --danger: #b3261e; --success: #1e7a4c; --radius: 8px; --shadow: 0 1px 2px #0f1b3314, 0 4px 12px #0f1b330a;
+}
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; background: #f5f6f8; color: #1d2433; }
-header { display: flex; align-items: center; gap: 24px; padding: 12px 24px; background: #1d2433; color: #fff; }
-header h1 { font-size: 18px; margin: 0; }
-nav button { background: transparent; color: #cbd2e0; border: 0; padding: 8px 12px; cursor: pointer; border-radius: 6px; }
-nav button.on { background: #3b4a6b; color: #fff; }
-main { padding: 24px; }
-.row { display: flex; gap: 8px; margin-bottom: 16px; }
-input, select { padding: 8px; border: 1px solid #cdd3df; border-radius: 6px; background: #fff; }
-.row input { flex: 1; }
-button { padding: 8px 14px; border: 0; border-radius: 6px; background: #3562e0; color: #fff; cursor: pointer; }
-button.ghost { background: transparent; color: #b3261e; }
-button.ghost.edit { color: #3562e0; }
-.search { width: 100%; margin-bottom: 12px; }
-.err { color: #b3261e; }
-.import { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
-.import small { color: #5b6479; }
-.failures { max-height: 200px; overflow: auto; color: #b3261e; }
-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
-th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eceff4; }
-.board { display: grid; grid-template-columns: repeat(5, minmax(180px, 1fr)); gap: 12px; }
-.col { background: #e9ecf2; border-radius: 8px; padding: 10px; min-height: 200px; }
-.col h3 { margin: 0 0 10px; font-size: 14px; display: flex; flex-direction: column; }
-.col.over { background: #dbe4fb; outline: 2px dashed #3562e0; outline-offset: -2px; }
-.col small { color: #5b6479; font-weight: 400; }
-button.link { background: transparent; color: inherit; padding: 0; text-align: left; font: inherit; font-weight: 700; }
-button.link:hover { text-decoration: underline; }
-.detail { max-width: 720px; }
-.back { margin-bottom: 12px; }
-.detail h2 { margin: 0 0 8px; }
-.meta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 24px; }
-textarea { flex: 1; padding: 8px; border: 1px solid #cdd3df; border-radius: 6px; font: inherit; resize: vertical; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+h1, h2, h3 { letter-spacing: -.01em; }
+.app { display: flex; min-height: 100vh; }
+.sidebar { width: 220px; flex-shrink: 0; display: flex; flex-direction: column; gap: 24px; padding: 20px 12px; background: var(--navy); color: #fff; position: sticky; top: 0; height: 100vh; }
+.brand { font-size: 17px; font-weight: 700; padding: 0 10px; }
+.sidebar nav { display: flex; flex-direction: column; gap: 4px; }
+.sidebar nav button { background: transparent; color: #b7c0d6; text-align: left; padding: 10px 12px; }
+.sidebar nav button:hover { background: var(--navy-2); color: #fff; }
+.sidebar nav button.on { background: var(--navy-2); color: #fff; box-shadow: inset 3px 0 0 #6d93ff; }
+.account { margin-top: auto; padding: 12px 10px 0; border-top: 1px solid #ffffff1f; display: flex; flex-direction: column; gap: 8px; }
+.account span { font-size: 12px; color: #b7c0d6; overflow: hidden; text-overflow: ellipsis; }
+.account button { background: transparent; border: 1px solid #ffffff33; }
+main { flex: 1; min-width: 0; padding: 28px 32px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.page-head h1 { margin: 0; font-size: 22px; }
+.page-head p { margin: 4px 0 0; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin-bottom: 16px; }
+.row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.row input { flex: 1; min-width: 140px; }
 .row button { align-self: flex-start; }
-.timeline { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 2px solid #cdd3df; }
-.timeline li { background: #fff; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; }
-.timeline small { color: #5b6479; margin-left: 8px; }
-.timeline p { margin: 6px 0 0; white-space: pre-wrap; }
-.card { background: #fff; border-radius: 6px; padding: 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px #0001; cursor: grab; }
-.logout { margin-left: auto; background: transparent; color: #cbd2e0; }
-.login { max-width: 320px; margin: 12vh auto; display: flex; flex-direction: column; gap: 10px; }
+input, select, textarea { padding: 9px 11px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: inherit; font: inherit; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid #6d93ff; outline-offset: 1px; }
+textarea { flex: 1; resize: vertical; }
+button { padding: 9px 16px; border: 0; border-radius: 6px; background: var(--primary); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+button:hover { background: var(--primary-hover); }
+button:disabled { opacity: .6; cursor: default; }
+button.ghost { background: transparent; color: var(--danger); }
+button.ghost.edit { color: var(--primary); }
+button.ghost:hover { background: #17203310; }
+button.link { background: transparent; color: inherit; padding: 0; text-align: left; font-weight: 700; }
+button.link:hover { background: transparent; text-decoration: underline; }
+.err { color: var(--danger); }
+@media (max-width: 720px) {
+  .app { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .sidebar nav { flex-direction: row; }
+  .account { margin: 0 0 0 auto; border: 0; padding: 0; flex-direction: row; }
+  .account span { display: none; }
+  main { padding: 16px; }
+}
