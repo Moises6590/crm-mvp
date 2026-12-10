@@ -91,6 +91,13 @@ Sem teste ainda: geração do `.env`, escuta em 127.0.0.1 e atributos do cookie 
 - **Aceito:** pasta do terminal, `node -v`, portas, avisos esperados e a rota de login.
 - **Descartado:** ensinar a trocar a porta, porque o proxy da tela é fixo na 3001; o local do `.env` já estava escrito.
 
+## 2026-12-10 — Dependências vulneráveis
+- **Pergunta:** por que um projeto pequeno teria vulnerabilidades? Vinham das bibliotecas (zod, Vite, esbuild).
+- **Pedido:** "sim, pode atualizar as duas".
+- **Agente:** antes de atualizar, escreveu um teste de atualização parcial, por conhecer o risco no zod 4.
+- **Tropeço evitado:** com o zod 4, mudar a etapa zerava o valor do negócio. O teste falhou e a API foi corrigida.
+- **Verificação:** testes, typecheck, build, `npm audit` sem alertas e a tela no navegador.
+
 ## Como trabalhamos daqui em diante
 1. Plano curto antes de cada tarefa, aprovado pela pessoa.
 2. Um commit por tarefa, dizendo como foi verificado.

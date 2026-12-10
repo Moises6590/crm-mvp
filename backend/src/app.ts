@@ -29,7 +29,7 @@ function crud(app: FastifyInstance, db: Db, path: string, table: string, schema:
   app.post(path, async (req, reply) => {
     const p = schema.safeParse(req.body);
     if (!p.success) return reply.code(400).send({ error: p.error.flatten() });
-    const vals = cols.map((c) => p.data[c] ?? null);
+    const vals = cols.map((c) => (p.data as Row)[c] ?? null);
     const r = db.prepare(`INSERT INTO ${table} (${cols.join(",")}) VALUES (${cols.map(() => "?").join(",")})`).run(...vals);
     return reply.code(201).send(db.prepare(`SELECT * FROM ${table} WHERE id = ?`).get(Number(r.lastInsertRowid)));
   });
@@ -37,8 +37,9 @@ function crud(app: FastifyInstance, db: Db, path: string, table: string, schema:
     const id = Number((req.params as Row).id);
     const p = schema.partial().safeParse(req.body);
     if (!p.success) return reply.code(400).send({ error: p.error.flatten() });
-    const keys = cols.filter((c) => c in p.data);
-    if (keys.length) db.prepare(`UPDATE ${table} SET ${keys.map((k) => `${k}=?`).join(",")} WHERE id=?`).run(...keys.map((k) => p.data[k] ?? null), id);
+    // Only fields actually sent: since zod 4, partial() still fills in defaults.
+    const keys = cols.filter((c) => c in (req.body as Row));
+    if (keys.length) db.prepare(`UPDATE ${table} SET ${keys.map((k) => `${k}=?`).join(",")} WHERE id=?`).run(...keys.map((k) => (p.data as Row)[k] ?? null), id);
     const row = db.prepare(`SELECT * FROM ${table} WHERE id = ?`).get(id);
     return row ?? reply.code(404).send({ error: "not found" });
   });

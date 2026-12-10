@@ -56,7 +56,6 @@ npm run typecheck
 npm run build
 ```
 Os três devem terminar sem erro. O aviso `ExperimentalWarning` do SQLite é normal.
-O `npm install` pode avisar sobre vulnerabilidades em dependências; elas ainda não foram analisadas.
 
 ## API
 A entrada é `POST /login` com `{"email": "...", "password": "..."}`. A sessão vai num cookie, e as demais rotas (exceto `/health` e `/logout`) exigem esse cookie.

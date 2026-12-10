@@ -48,3 +48,12 @@ test("registra atividade em negócio", async () => {
   const list = (await app.inject({ url: "/deals/1/activities" })).json();
   assert.equal(list.length, 1);
 });
+
+test("mudar só um campo não apaga os outros", async () => {
+  const app = await setup();
+  const deal = (await app.inject({ method: "PATCH", url: "/deals/1", payload: { stage: "won" } })).json();
+  assert.equal(deal.value, 48000);
+  const renamed = (await app.inject({ method: "PATCH", url: "/deals/1", payload: { title: "Novo nome" } })).json();
+  assert.equal(renamed.stage, "won");
+  assert.equal(renamed.value, 48000);
+});
