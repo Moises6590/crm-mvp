@@ -16,7 +16,9 @@ export const STAGE_LABEL: Record<Stage, string> = {
 };
 
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/api${path}`, { headers: { "Content-Type": "application/json" }, ...init });
+  // Fastify rejects a JSON content type with an empty body (e.g. DELETE).
+  const headers: HeadersInit = init?.body ? { "Content-Type": "application/json" } : {};
+  const res = await fetch(`/api${path}`, { headers, ...init });
   if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
   return res.status === 204 ? (undefined as T) : res.json();
 }

@@ -10,7 +10,7 @@ Monorepo (npm workspaces) de um CRM simples, feito para desenvolvimento com agen
 - `npm install` — instala tudo
 - `npm run dev:api` — API em :3001 (cria `crm.db` com seed)
 - `npm run dev:web` — front em :5173
-- `npm test` — testes do backend (node:test)
+- `npm test` — testes do backend e do cliente de API do front (node:test)
 - `npm run typecheck` — tsc nos dois pacotes
 
 ## Convenções
