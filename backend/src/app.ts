@@ -2,6 +2,7 @@ import Fastify, { type FastifyError, type FastifyInstance, type RouteOptions } f
 import { z } from "zod";
 import { registerAuth } from "./auth.js";
 import type { Db } from "./db.js";
+import { registerImport } from "./import.js";
 
 export const STAGES = ["lead", "qualified", "proposal", "won", "lost"] as const;
 
@@ -63,6 +64,7 @@ export function buildApp(db: Db, onRoute?: (route: RouteOptions) => void) {
   app.get("/health", async () => ({ ok: true }));
   crud(app, db, "/companies", "companies", company, ["name", "industry", "website"]);
   crud(app, db, "/contacts", "contacts", contact, ["name", "email", "phone", "company_id"]);
+  registerImport(app, db);
   crud(app, db, "/deals", "deals", deal, ["title", "value", "stage", "contact_id"]);
 
   app.get("/deals/:id/activities", async (req) =>

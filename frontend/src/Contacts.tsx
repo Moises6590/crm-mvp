@@ -1,5 +1,23 @@
-import { useEffect, useState } from "react";
-import { api, type Company, type Contact } from "./api";
+import { useEffect, useRef, useState } from "react";
+import { api, type Company, type Contact, type ImportResult } from "./api";
+
+const MAX_FILE_BYTES = 256 * 1024;
+
+// Excel em português costuma salvar CSV em Windows-1252; o resto vem em UTF-8.
+async function readText(file: File) {
+  const bytes = await file.arrayBuffer();
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
+  catch { return new TextDecoder("windows-1252").decode(bytes); }
+}
+
+// A API recusa o arquivo inteiro com { error: "motivo" }; qualquer outra falha vira texto genérico.
+function importError(e: unknown) {
+  try {
+    const { error } = JSON.parse((e as Error).message.replace(/^400 /, ""));
+    if (typeof error === "string") return error;
+  } catch { /* resposta que não é JSON */ }
+  return "tente novamente";
+}
 
 export function Contacts() {
   const [contacts, setContacts] = useState<Contact[]>([]);
@@ -7,6 +25,10 @@ export function Contacts() {
   const [q, setQ] = useState("");
   const [form, setForm] = useState({ name: "", email: "", phone: "", companyId: "" });
   const [error, setError] = useState("");
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [importing, setImporting] = useState(false);
+  const [result, setResult] = useState<ImportResult | null>(null);
+  const [importFailure, setImportFailure] = useState("");
 
   const load = () => { api.contacts().then(setContacts); api.companies().then(setCompanies); };
   useEffect(load, []);
@@ -24,6 +46,21 @@ export function Contacts() {
     } catch { setError("Dados inválidos (nome obrigatório, e-mail válido)."); }
   }
 
+  async function importFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = ""; // permite escolher o mesmo arquivo de novo
+    if (!file) return;
+    setResult(null);
+    setImportFailure("");
+    if (file.size > MAX_FILE_BYTES) { setImportFailure("o arquivo passa de 256 KB"); return; }
+    setImporting(true);
+    try {
+      setResult(await api.importContacts(await readText(file)));
+      load();
+    } catch (err) { setImportFailure(importError(err)); }
+    finally { setImporting(false); }
+  }
+
   return (
     <section>
       <form className="row" onSubmit={add}>
@@ -37,6 +74,24 @@ export function Contacts() {
         <button type="submit">Adicionar</button>
       </form>
       {error && <p className="err">{error}</p>}
+      <div className="import">
+        <button type="button" disabled={importing} onClick={() => fileInput.current?.click()}>
+          {importing ? "Importando…" : "Importar CSV"}
+        </button>
+        <input ref={fileInput} type="file" accept=".csv,text/csv" hidden onChange={importFile} />
+        <small>Colunas: nome (obrigatória), e-mail, telefone, empresa.</small>
+      </div>
+      {importFailure && <p className="err" role="alert">Não foi possível importar: {importFailure}.</p>}
+      {result && (
+        <div role="status">
+          <p>Contatos importados: {result.imported}. Linhas com falha: {result.failed.length}.</p>
+          {result.failed.length > 0 && (
+            <ul className="failures">
+              {result.failed.map((f) => <li key={f.line}>Linha {f.line}{f.name && ` (${f.name})`}: {f.reason}</li>)}
+            </ul>
+          )}
+        </div>
+      )}
       <input className="search" placeholder="Buscar contato…" value={q} onChange={(e) => setQ(e.target.value)} />
       <table>
         <thead><tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Empresa</th><th /></tr></thead>

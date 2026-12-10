@@ -13,6 +13,9 @@ button.ghost { background: transparent; color: #b3261e; }
 button.ghost.edit { color: #3562e0; }
 .search { width: 100%; margin-bottom: 12px; }
 .err { color: #b3261e; }
+.import { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+.import small { color: #5b6479; }
+.failures { max-height: 200px; overflow: auto; color: #b3261e; }
 table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
 th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eceff4; }
 .board { display: grid; grid-template-columns: repeat(5, minmax(180px, 1fr)); gap: 12px; }
