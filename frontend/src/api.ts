@@ -15,15 +15,22 @@ export const STAGE_LABEL: Record<Stage, string> = {
   lead: "Lead", qualified: "Qualificado", proposal: "Proposta", won: "Ganho", lost: "Perdido",
 };
 
+let sessionExpired = () => {};
+export const onSessionExpired = (fn: () => void) => { sessionExpired = fn; };
+
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
   // Fastify rejects a JSON content type with an empty body (e.g. DELETE).
   const headers: HeadersInit = init?.body ? { "Content-Type": "application/json" } : {};
   const res = await fetch(`/api${path}`, { headers, ...init });
+  if (res.status === 401 && path !== "/login") sessionExpired();
   if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
   return res.status === 204 ? (undefined as T) : res.json();
 }
 
 export const api = {
+  me: () => req<{ email: string }>("/me"),
+  login: (email: string, password: string) => req<{ email: string }>("/login", { method: "POST", body: JSON.stringify({ email, password }) }),
+  logout: () => req<void>("/logout", { method: "POST" }),
   companies: () => req<Company[]>("/companies"),
   createCompany: (c: Omit<Company, "id">) => req<Company>("/companies", { method: "POST", body: JSON.stringify(c) }),
   updateCompany: (id: number, c: Omit<Company, "id">) => req<Company>(`/companies/${id}`, { method: "PATCH", body: JSON.stringify(c) }),

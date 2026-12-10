@@ -14,6 +14,8 @@ Monorepo (npm workspaces) de um CRM simples, feito para desenvolvimento com agen
 - `npm run typecheck` — tsc nos dois pacotes
 
 ## Convenções
+- Toda rota exige login, salvo as listadas em `PUBLIC_ROUTES` (`backend/src/auth.ts`).
+- A senha de demonstração fica em `backend/.env` (fora do Git); a API cria o arquivo na primeira execução.
 - **Regra: todas as informações do CRM são fictícias** (seed, testes, exemplos, capturas e documentação). Nomes e empresas inventados, e-mails e sites em domínios `.example`, telefones de mentira. Nunca usar dados de pessoas ou empresas reais.
 - Toda rota nova precisa de teste em `backend/src/*.test.ts` e de validação com zod.
 - Tipos do front espelham a API em `frontend/src/api.ts`; ao mudar um, mude o outro.

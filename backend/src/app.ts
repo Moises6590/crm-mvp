@@ -1,6 +1,6 @@
 import Fastify, { type FastifyInstance } from "fastify";
-import cors from "@fastify/cors";
 import { z } from "zod";
+import { registerAuth } from "./auth.js";
 import type { Db } from "./db.js";
 
 export const STAGES = ["lead", "qualified", "proposal", "won", "lost"] as const;
@@ -49,7 +49,7 @@ function crud(app: FastifyInstance, db: Db, path: string, table: string, schema:
 
 export function buildApp(db: Db) {
   const app = Fastify();
-  app.register(cors, { origin: true, methods: ["GET", "POST", "PATCH", "DELETE"] });
+  registerAuth(app, db);
 
   app.get("/health", async () => ({ ok: true }));
   crud(app, db, "/companies", "companies", company, ["name", "industry", "website"]);
