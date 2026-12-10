@@ -1,85 +1,143 @@
 # CRM MVP
 
-Um CRM pequeno, feito para demonstrar aprendizado com **desenvolvimento agêntico** usando o Claude Code.
-Todos os dados são fictícios. É um projeto de demonstração para rodar na própria máquina, não para colocar na internet.
+Um **CRM** é um programa que ajuda uma empresa a organizar seus clientes e suas vendas: quem são os contatos, em que ponto está cada negociação e o que já foi conversado.
 
-## O que faz
-- Funil de vendas com arrastar e soltar entre etapas
-- Detalhe do negócio com histórico de atividades
-- Contatos, com busca, edição e importação por CSV
-- Empresas (criar, editar, excluir)
-- Login com sessão
+Este é um CRM pequeno, feito como **projeto de estudo de desenvolvimento agêntico**: em vez de escrever o código linha por linha, a pessoa orienta agentes de inteligência artificial (aqui, o [Claude Code](https://claude.com/claude-code)), define regras, aprova as etapas e confere os resultados.
 
-## Como rodar
-Precisa do [Node.js](https://nodejs.org) 22.13 ou mais novo (confira com `node -v`).
+> Todos os nomes, empresas, valores e e-mails são **fictícios**. O projeto foi feito para rodar no seu computador, não para ser colocado na internet.
 
-Abra o terminal na pasta do projeto (a que tem o `package.json`) e instale:
+## Veja as telas
 
+### Entrada
+![Tela de login com fundo animado](docs/login.jpg)
+
+### Funil de vendas
+Cada coluna é uma etapa da negociação. Dá para arrastar um negócio de uma coluna para outra.
+
+![Funil de vendas com indicadores e cinco colunas](docs/funil.jpg)
+
+### Detalhe do negócio
+Mostra o valor, o contato e o histórico de conversas.
+
+![Detalhe de um negócio com o registro de atividades](docs/detalhe.jpg)
+
+### Contatos
+![Lista de contatos com busca e importação](docs/contatos.jpg)
+
+## O que dá para fazer
+| Área | Ações |
+|---|---|
+| Funil | Criar negócios, mudar de etapa, ver totais em aberto e ganhos |
+| Detalhe | Registrar ligação, e-mail, reunião ou nota |
+| Contatos | Buscar, criar, editar, excluir e importar de uma planilha |
+| Empresas | Criar, editar e excluir |
+| Acesso | Entrar com e-mail e senha, e sair |
+
+## Como rodar no seu computador
+
+### 1. Instale o Node.js
+Baixe em [nodejs.org](https://nodejs.org) a versão 22.13 ou mais nova. Para conferir, digite no terminal:
+```
+node -v
+```
+
+### 2. Baixe o projeto
+```
+git clone https://github.com/Moises6590/crm-mvp.git
+cd crm-mvp
+```
+Sem o Git, use o botão **Code → Download ZIP** desta página, extraia e abra o terminal na pasta (a que tem o arquivo `package.json`).
+
+### 3. Instale as bibliotecas
 ```
 npm install
 ```
 
-Depois, em dois terminais na pasta do projeto:
+### 4. Ligue o programa
+O programa tem duas partes, e cada uma fica em **um terminal aberto**.
 
+Terminal 1, o **servidor** (guarda e entrega os dados):
 ```
 npm run dev:api
 ```
 
+Terminal 2, a **tela** (o que você vê no navegador):
 ```
 npm run dev:web
 ```
 
-Abra http://localhost:5173.
+Depois abra http://localhost:5173.
 
-A API usa a porta 3001 e a tela, a 5173. Se aparecer erro de porta em uso, feche a outra janela que está rodando o projeto.
+### 5. Entre
+Na primeira vez, o servidor cria o arquivo `backend/.env` com um e-mail de demonstração e uma senha sorteada. Abra esse arquivo em um editor de texto, copie os dois e cole na tela de entrada.
 
-### Login
-Na primeira execução, a API cria o arquivo `backend/.env` com o e-mail e uma senha aleatória. Use esses dados para entrar.
-O arquivo fica fora do Git. Para trocar a senha, edite o arquivo e reinicie a API.
-Depois de 5 senhas erradas, o login fica bloqueado por 15 minutos (reiniciar a API também libera).
+## Se algo der errado
+| O que apareceu | O que fazer |
+|---|---|
+| Erro de porta em uso | Feche a outra janela que já está rodando o projeto |
+| A tela abre, mas não entra | Confira se o terminal 1 continua aberto |
+| Muitas tentativas de senha | Espere 15 minutos ou reinicie o servidor |
+| Quero trocar a senha | Edite `backend/.env` e reinicie o servidor |
+| Quero os dados originais de volta | Desligue o servidor e apague o arquivo `backend/crm.db` |
+| Aviso `ExperimentalWarning` sobre SQLite | É normal, pode ignorar |
 
-O banco de dados é o arquivo `backend/crm.db`, criado com dados de exemplo. Apague-o para recomeçar.
-
-## Importar contatos (CSV)
-Colunas: `nome` (obrigatória), `e-mail`, `telefone` e `empresa`, separadas por vírgula ou ponto e vírgula.
-A empresa precisa já estar cadastrada. Limites: 256 KB e 1000 linhas.
-
+## Importar contatos de uma planilha
+Salve a planilha como **CSV** com estas colunas (só `nome` é obrigatória):
 ```
 nome;e-mail;telefone;empresa
 Elisa Teste;elisa@teste.example;+55 11 90000-0000;Nuvem Tech
 ```
+A empresa precisa já estar cadastrada. Limite: 1000 linhas ou 256 KB.
 
-## Verificação
+## Como este projeto foi construído
+1. A pessoa pede uma tarefa e aprova o plano.
+2. O agente principal escreve o código e testa.
+3. Algumas partes são entregues a **subagentes**, ajudantes que trabalham cada um na sua tarefa.
+4. O resultado é conferido e anotado, inclusive o que deu errado.
+
+| ID | O que o subagente fez | Modelo |
+|---|---|---|
+| A1 | Revisou a segurança do login | Sonnet |
+| A2 | Arrastar e soltar no funil | Sonnet |
+| A3 | Importação de planilha | Sonnet |
+| A4 | Testou o guia de instalação como um visitante | Haiku |
+| A5 | Visual do funil e do detalhe | Sonnet |
+| A6 | Tela de entrada animada | Sonnet |
+
+Para ver o processo de perto:
+- [`PROCESSO.md`](PROCESSO.md): o diário, com pedidos, decisões e erros
+- [`CLAUDE.md`](CLAUDE.md): as regras que os agentes seguem
+- [`CONTEXTO.md`](CONTEXTO.md): o ponto de partida do projeto
+
+**Um exemplo do que o processo pegou:** ao atualizar uma biblioteca, mudar a etapa de um negócio passou a zerar o valor dele. Um teste escrito antes da atualização apontou o erro, e ele foi corrigido.
+
+## Para quem é da área
+**Tecnologias:** TypeScript; React e Vite na tela; Fastify, zod e SQLite (`node:sqlite`) no servidor.
+
+**Segurança:** senhas com hash (scrypt), sessão em cookie `HttpOnly`, limite de tentativas e servidor acessível apenas pela própria máquina.
+
+**Verificação:**
 ```
 npm test
 npm run typecheck
 npm run build
 ```
-Os três devem terminar sem erro. O aviso `ExperimentalWarning` do SQLite é normal.
 
-## API
-A entrada é `POST /login` com `{"email": "...", "password": "..."}`. A sessão vai num cookie, e as demais rotas (exceto `/health` e `/logout`) exigem esse cookie.
+**API:** `POST /login` com `{"email": "...", "password": "..."}` devolve o cookie de sessão. As demais rotas, exceto `/health` e `/logout`, exigem esse cookie.
 
-## Como foi desenvolvido
-A pessoa decide e aprova; o agente executa, testa e relata, inclusive o que deu errado.
-
-- [`CLAUDE.md`](CLAUDE.md): regras e convenções que os agentes seguem
-- [`CONTEXTO.md`](CONTEXTO.md): ponto de partida entregue ao agente
-- [`PROCESSO.md`](PROCESSO.md): diário com pedidos, decisões, verificações e tropeços
-
-Parte do trabalho foi delegada a subagentes:
-
-| ID | Papel | Modelo |
-|---|---|---|
-| A1 | Revisão de segurança do login | Sonnet |
-| A2 | Arrastar e soltar no funil | Sonnet |
-| A3 | Importação de CSV | Sonnet |
-| A4 | Visitante: instalar e rodar seguindo este README | Haiku |
-
-## Tecnologias
-Fastify, zod e SQLite (`node:sqlite`) no backend; React, Vite e TypeScript no front.
-
-## Limitações conhecidas
-- Um único usuário de demonstração, sem cadastro
+## Limitações
+- Há um único usuário de demonstração, sem cadastro
 - Excluir não pede confirmação
 - Importar de novo linhas sem e-mail duplica os contatos
+- O arrastar e soltar pode não funcionar em tela de toque; use o seletor de etapa
+
+## Glossário
+| Termo | Significado |
+|---|---|
+| CRM | Programa para organizar clientes e vendas |
+| Agente | Inteligência artificial que executa tarefas, não só responde perguntas |
+| Subagente | Ajudante que o agente principal chama para uma parte do trabalho |
+| Terminal | Janela onde se digitam comandos |
+| Servidor (API) | A parte que guarda os dados e responde à tela |
+| CSV | Formato simples de planilha, em texto |
+| Commit | Um ponto salvo no histórico do projeto |
