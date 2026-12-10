@@ -24,8 +24,12 @@ main { flex: 1; min-width: 0; padding: 28px 32px; }
 .row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
 .row input { flex: 1; min-width: 140px; }
 .row button { align-self: flex-start; }
-input, select, textarea { padding: 9px 11px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: inherit; font: inherit; }
-input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid #6d93ff; outline-offset: 1px; }
+input, select, textarea { padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: inherit; font: inherit; box-shadow: 0 1px 2px #0f1b330d; transition: border-color .15s, box-shadow .15s; }
+input:hover, select:hover, textarea:hover { border-color: #b9c3d8; }
+input::placeholder, textarea::placeholder { color: #8a94a9; }
+/* Realce suave nos campos; a borda transparente mantém o foco no modo de alto contraste. */
+input:focus, select:focus, textarea:focus { outline: 2px solid transparent; border-color: var(--primary); box-shadow: 0 0 0 3px #2453c933; }
+button:focus-visible { outline: 2px solid #6d93ff; outline-offset: 2px; }
 textarea { flex: 1; resize: vertical; }
 button { padding: 9px 16px; border: 0; border-radius: 6px; background: var(--primary); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 button:hover { background: var(--primary-hover); }
