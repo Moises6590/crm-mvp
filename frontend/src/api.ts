@@ -25,6 +25,9 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   companies: () => req<Company[]>("/companies"),
+  createCompany: (c: Omit<Company, "id">) => req<Company>("/companies", { method: "POST", body: JSON.stringify(c) }),
+  updateCompany: (id: number, c: Omit<Company, "id">) => req<Company>(`/companies/${id}`, { method: "PATCH", body: JSON.stringify(c) }),
+  deleteCompany: (id: number) => req<void>(`/companies/${id}`, { method: "DELETE" }),
   contacts: () => req<Contact[]>("/contacts"),
   createContact: (c: Partial<Contact>) => req<Contact>("/contacts", { method: "POST", body: JSON.stringify(c) }),
   deleteContact: (id: number) => req<void>(`/contacts/${id}`, { method: "DELETE" }),

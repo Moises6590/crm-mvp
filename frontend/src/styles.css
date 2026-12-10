@@ -10,6 +10,7 @@ input, select { padding: 8px; border: 1px solid #cdd3df; border-radius: 6px; bac
 .row input { flex: 1; }
 button { padding: 8px 14px; border: 0; border-radius: 6px; background: #3562e0; color: #fff; cursor: pointer; }
 button.ghost { background: transparent; color: #b3261e; }
+button.ghost.edit { color: #3562e0; }
 .search { width: 100%; margin-bottom: 12px; }
 .err { color: #b3261e; }
 table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }

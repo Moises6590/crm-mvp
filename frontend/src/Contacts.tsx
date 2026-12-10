@@ -5,7 +5,7 @@ export function Contacts() {
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [companies, setCompanies] = useState<Company[]>([]);
   const [q, setQ] = useState("");
-  const [form, setForm] = useState({ name: "", email: "", phone: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", companyId: "" });
   const [error, setError] = useState("");
 
   const load = () => { api.contacts().then(setContacts); api.companies().then(setCompanies); };
@@ -18,8 +18,8 @@ export function Contacts() {
     e.preventDefault();
     setError("");
     try {
-      await api.createContact({ name: form.name, email: form.email || null, phone: form.phone || null });
-      setForm({ name: "", email: "", phone: "" });
+      await api.createContact({ name: form.name, email: form.email || null, phone: form.phone || null, company_id: form.companyId ? Number(form.companyId) : null });
+      setForm({ name: "", email: "", phone: "", companyId: "" });
       load();
     } catch { setError("Dados inválidos (nome obrigatório, e-mail válido)."); }
   }
@@ -30,6 +30,10 @@ export function Contacts() {
         <input placeholder="Nome" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
         <input placeholder="E-mail" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
         <input placeholder="Telefone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+        <select aria-label="Empresa" value={form.companyId} onChange={(e) => setForm({ ...form, companyId: e.target.value })}>
+          <option value="">Sem empresa</option>
+          {companies.map((co) => <option key={co.id} value={co.id}>{co.name}</option>)}
+        </select>
         <button type="submit">Adicionar</button>
       </form>
       {error && <p className="err">{error}</p>}
