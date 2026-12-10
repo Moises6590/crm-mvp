@@ -20,7 +20,7 @@ test("valida e cria contato", async () => {
   const app = setup();
   const bad = await app.inject({ method: "POST", url: "/contacts", payload: { name: "" } });
   assert.equal(bad.statusCode, 400);
-  const ok = await app.inject({ method: "POST", url: "/contacts", payload: { name: "Davi", email: "davi@x.com" } });
+  const ok = await app.inject({ method: "POST", url: "/contacts", payload: { name: "Davi", email: "davi@davi.example" } });
   assert.equal(ok.statusCode, 201);
   assert.equal(ok.json().name, "Davi");
 });

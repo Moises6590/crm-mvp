@@ -14,6 +14,7 @@ Monorepo (npm workspaces) de um CRM simples, feito para desenvolvimento com agen
 - `npm run typecheck` — tsc nos dois pacotes
 
 ## Convenções
+- **Regra: todas as informações do CRM são fictícias** (seed, testes, exemplos, capturas e documentação). Nomes e empresas inventados, e-mails e sites em domínios `.example`, telefones de mentira. Nunca usar dados de pessoas ou empresas reais.
 - Toda rota nova precisa de teste em `backend/src/*.test.ts` e de validação com zod.
 - Tipos do front espelham a API em `frontend/src/api.ts`; ao mudar um, mude o outro.
 - Antes de concluir uma tarefa: `npm test && npm run typecheck`.
