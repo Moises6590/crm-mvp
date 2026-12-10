@@ -67,6 +67,21 @@ Nada crítico nem alto. Decisão sobre cada achado:
 
 Sem teste ainda: geração do `.env`, escuta em 127.0.0.1 e atributos do cookie no logout.
 
+## 2026-12-10 — Tarefas 4 e 5 em paralelo: subagentes A2 e A3 (Sonnet)
+- **Pedido:** "sim, pode chamar o A2 e o A3".
+- **Divisão:** cada um numa worktree própria. A2: arrastar e soltar no funil. A3: importar contatos por CSV,
+  com instrução de não tocar no funil.
+- **Integração:** o agente principal revisou o código, fez os dois merges (sem conflito) e rodou testes,
+  typecheck e build.
+- **Verificação no navegador** (ambiente separado, banco temporário): importação de um CSV fictício, com uma
+  linha aceita e duas recusadas com o motivo; arrastar conferido disparando os eventos de arrastar por script.
+- **Não verificado:** arrasto com o mouse de verdade (o simulado pela automação não moveu o cartão), toque,
+  Firefox e um CSV exportado do Excel.
+- **Decisões do A3, mantidas:** empresa inexistente recusa a linha; linhas sem e-mail não são deduplicadas.
+- **Limitação apontada pelo A2:** criar negócio ainda não trata falha da API.
+- **Tropeço:** os agentes dividem a mesma pasta de rascunho, e o A3 chegou a executar um script que não era
+  dele. O script falhou antes de alterar qualquer coisa. Da próxima vez, cada agente recebe a própria pasta.
+
 ## Como trabalhamos daqui em diante
 1. Plano curto antes de cada tarefa, aprovado pela pessoa.
 2. Um commit por tarefa, dizendo como foi verificado.
