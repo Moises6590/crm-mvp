@@ -1,4 +1,4 @@
-import Fastify, { type FastifyInstance } from "fastify";
+import Fastify, { type FastifyError, type FastifyInstance, type RouteOptions } from "fastify";
 import { z } from "zod";
 import { registerAuth } from "./auth.js";
 import type { Db } from "./db.js";
@@ -47,8 +47,17 @@ function crud(app: FastifyInstance, db: Db, path: string, table: string, schema:
   });
 }
 
-export function buildApp(db: Db) {
+export function buildApp(db: Db, onRoute?: (route: RouteOptions) => void) {
   const app = Fastify();
+  if (onRoute) app.addHook("onRoute", onRoute);
+
+  // Database errors stay in the server log; the client gets a generic message.
+  app.setErrorHandler((error: FastifyError, _req, reply) => {
+    if (error.message.includes("FOREIGN KEY")) return reply.code(400).send({ error: "invalid reference" });
+    if (error.statusCode && error.statusCode < 500) return reply.code(error.statusCode).send({ error: error.message });
+    console.error(error);
+    return reply.code(500).send({ error: "internal error" });
+  });
   registerAuth(app, db);
 
   app.get("/health", async () => ({ ok: true }));

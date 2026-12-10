@@ -18,8 +18,15 @@ async function checkPassword(password: string, stored: string) {
 }
 
 export async function createUser(db: Db, email: string, password: string) {
-  if (db.prepare("SELECT 1 FROM users WHERE email = ?").get(email.toLowerCase())) return;
-  db.prepare("INSERT INTO users (email, password_hash) VALUES (?,?)").run(email.toLowerCase(), await hashPassword(password));
+  const user = db.prepare("SELECT id, password_hash FROM users WHERE email = ?").get(email.toLowerCase()) as
+    | { id: number; password_hash: string } | undefined;
+  if (!user) {
+    db.prepare("INSERT INTO users (email, password_hash) VALUES (?,?)").run(email.toLowerCase(), await hashPassword(password));
+  } else if (!(await checkPassword(password, user.password_hash))) {
+    // The password in .env changed: apply it and end the sessions opened with the old one.
+    db.prepare("UPDATE users SET password_hash = ? WHERE id = ?").run(await hashPassword(password), user.id);
+    db.prepare("DELETE FROM sessions WHERE user_id = ?").run(user.id);
+  }
 }
 
 const SESSION_SECONDS = 8 * 60 * 60;
@@ -61,6 +68,7 @@ export function registerAuth(app: FastifyInstance, db: Db) {
     if (!attempt || attempt.until <= now) failures.set(req.ip, (attempt = { count: 0, until: now + LOCK_MS }));
     if (attempt.count >= MAX_FAILURES) return reply.code(429).send({ error: "too many attempts" });
     attempt.count++; // counted before the slow hash, so parallel requests cannot slip past
+    if (attempt.count === MAX_FAILURES) attempt.until = now + LOCK_MS;
 
     const user = db.prepare("SELECT id, email, password_hash FROM users WHERE email = ?").get(p.data.email.toLowerCase()) as
       | { id: number; email: string; password_hash: string } | undefined;

@@ -19,11 +19,17 @@ const cookieOf = (res: { headers: Record<string, unknown> }) => String(res.heade
 
 test("rotas exigem login", async () => {
   const { app } = await setup();
-  for (const url of ["/me", "/contacts", "/contacts/1", "/companies", "/deals", "/deals/1/activities", "/pipeline"]) {
-    assert.equal((await app.inject({ url })).statusCode, 401, url);
+  // Percorre todas as rotas registradas: uma rota nova sem proteção quebra o teste.
+  const routes: { method: string; url: string }[] = [];
+  const spied = buildApp(openDb(":memory:"), (r) => { for (const method of [r.method].flat()) routes.push({ method, url: r.url }); });
+  await spied.ready();
+  const open = new Set(["/health", "/login", "/logout"]);
+  const guarded = routes.filter((r) => !open.has(r.url));
+  assert.ok(guarded.length >= 19, `só ${guarded.length} rotas`);
+  for (const { method, url } of guarded) {
+    const res = await spied.inject({ method: method as "GET", url: url.replace(":id", "1") });
+    assert.equal(res.statusCode, 401, `${method} ${url}`);
   }
-  assert.equal((await app.inject({ method: "POST", url: "/contacts", payload: { name: "X" } })).statusCode, 401);
-  assert.equal((await app.inject({ method: "DELETE", url: "/deals/1" })).statusCode, 401);
   assert.equal((await app.inject({ url: "/health" })).statusCode, 200);
   const forged = await app.inject({ url: "/contacts", headers: { cookie: "session=" + "0".repeat(64) } });
   assert.equal(forged.statusCode, 401);
@@ -59,4 +65,35 @@ test("bloqueia depois de 5 tentativas erradas", async () => {
   const { login } = await setup();
   for (let i = 0; i < 5; i++) assert.equal((await login("errada")).statusCode, 401);
   assert.equal((await login()).statusCode, 429);
+});
+
+test("trocar a senha invalida a antiga e as sessões abertas", async () => {
+  const { db, app, password, login } = await setup();
+  const headers = { cookie: cookieOf(await login()) };
+  await createUser(db, email, password); // mesma senha: a sessão continua
+  assert.equal((await app.inject({ url: "/me", headers })).statusCode, 200);
+  await createUser(db, email, "outra-senha-de-teste");
+  assert.equal((await app.inject({ url: "/me", headers })).statusCode, 401);
+  assert.equal((await login()).statusCode, 401);
+  assert.equal((await login("outra-senha-de-teste")).statusCode, 200);
+});
+
+test("o bloqueio dura 15 minutos a partir da quinta falha", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: 0 });
+  const { login } = await setup();
+  for (let i = 0; i < 4; i++) await login("errada");
+  t.mock.timers.setTime(14 * 60 * 1000);
+  await login("errada");
+  t.mock.timers.setTime(28 * 60 * 1000);
+  assert.equal((await login()).statusCode, 429);
+  t.mock.timers.setTime(30 * 60 * 1000);
+  assert.equal((await login()).statusCode, 200);
+});
+
+test("erro do banco não vaza detalhes", async () => {
+  const { app, login } = await setup();
+  const headers = { cookie: cookieOf(await login()) };
+  const res = await app.inject({ method: "POST", url: "/contacts", headers, payload: { name: "Davi", company_id: 999 } });
+  assert.equal(res.statusCode, 400);
+  assert.doesNotMatch(res.body, /SQLITE|FOREIGN/i);
 });

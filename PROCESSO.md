@@ -39,6 +39,34 @@ O MVP inicial (API, funil e contatos) já estava nos primeiros commits, antes de
   tarefa 1 seguiram ligados e o banco de teste não foi apagado, embora o agente tivesse relatado que sim.
   Percebido na tarefa 2; os processos foram encerrados pelo id e o banco, removido.
 
+## 2026-12-10 — Regra: dados fictícios
+- **Pedido:** todas as informações do CRM devem ser fictícias.
+- **Agente:** registrou a regra no `CLAUDE.md` e trocou um e-mail de teste que usava domínio real.
+
+## 2026-12-10 — Tarefa 3: login
+- **Plano apresentado:** senha com hash, rotas protegidas, tela de login, senha de demonstração fora do Git,
+  testes e revisão por um subagente.
+- **Pedido:** "sim, pode começar o login".
+- **Agente:** sessão em cookie, scrypt, limite de tentativas, `backend/.env` gerado na primeira execução,
+  API só em 127.0.0.1 e CORS removido.
+- **Verificação:** testes, typecheck, build e, no navegador (banco temporário), entrar e sair.
+
+### Revisão delegada: subagente A1 (Sonnet)
+Nada crítico nem alto. Decisão sobre cada achado:
+
+| Achado | Gravidade | Decisão |
+|---|---|---|
+| Trocar a senha no `.env` não tinha efeito | média | corrigido, com teste |
+| Erro do SQLite exposto ao cliente | baixa | corrigido, com teste |
+| Bloqueio podia durar menos que 15 minutos | baixa | corrigido, com teste |
+| Teste de rotas com lista escrita à mão | lacuna | agora percorre todas as rotas |
+| `.gitignore` não cobria `.env.local` | sugestão | corrigido |
+| Limite de tentativas vale para a máquina toda | baixa | mantido: o app roda só localmente |
+| Outro app em localhost poderia receber o cookie | suposição | mantido: risco baixo numa demonstração |
+| E-mail pessoal visível nos commits | aviso | pendente, decidir antes de publicar |
+
+Sem teste ainda: geração do `.env`, escuta em 127.0.0.1 e atributos do cookie no logout.
+
 ## Como trabalhamos daqui em diante
 1. Plano curto antes de cada tarefa, aprovado pela pessoa.
 2. Um commit por tarefa, dizendo como foi verificado.
