@@ -26,6 +26,19 @@ O MVP inicial (API, funil e contatos) já estava nos primeiros commits, antes de
 - **Agente:** só envia `Content-Type` quando há corpo.
 - **Verificação:** teste novo em `frontend/test/`, que falha sem a correção e passa com ela.
 
+## 2026-12-10 — Tarefa 2: empresas
+- **Plano apresentado:** aba Empresas (listar, criar, editar, excluir), empresa no formulário de contato,
+  testes do cliente de API, diário e commit. A API já existia, então a mudança ficou no front.
+- **Pedido:** "sim, pode seguir com a tarefa 2".
+- **Agente:** criou `Companies.tsx` e o campo de empresa no novo contato.
+- **Verificação:** testes (inclui um novo para empresas), typecheck, build e, no navegador,
+  edição de uma empresa e criação de um contato vinculado.
+- **Não verificado no navegador:** criar e excluir empresa (cobertos pelo teste do cliente de API).
+- **Limitações:** excluir não pede confirmação; contato já existente ainda não pode trocar de empresa.
+- **Tropeço:** no Windows, parar o `npm run dev` não encerrava os processos filhos. Os servidores da
+  tarefa 1 seguiram ligados e o banco de teste não foi apagado, embora o agente tivesse relatado que sim.
+  Percebido na tarefa 2; os processos foram encerrados pelo id e o banco, removido.
+
 ## Como trabalhamos daqui em diante
 1. Plano curto antes de cada tarefa, aprovado pela pessoa.
 2. Um commit por tarefa, dizendo como foi verificado.
