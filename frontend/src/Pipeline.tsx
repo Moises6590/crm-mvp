@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api, STAGES, STAGE_LABEL, type Deal, type Stage } from "./api";
 import { DealDetail } from "./DealDetail";
 import { DEAL_MIME, isDealDrag, planMove } from "./dragDrop";
+import { dealTotals } from "./dealTotals";
 import { brl } from "./format";
 
 export function Pipeline() {
@@ -49,29 +50,46 @@ export function Pipeline() {
   const open = deals.find((d) => d.id === openId);
   if (open) return <>{alert}<DealDetail deal={open} onBack={() => setOpenId(null)} onMove={(stage) => move(open.id, stage)} /></>;
 
+  const totals = dealTotals(deals);
+
   return (
-    <section>
-      <form className="row" onSubmit={async (e) => { e.preventDefault(); if (!title) return; await api.createDeal({ title, value: 0 }); setTitle(""); load(); }}>
-        <input placeholder="Novo negócio" value={title} onChange={(e) => setTitle(e.target.value)} />
-        <button type="submit">Criar</button>
-      </form>
+    <section className="pipeline">
+      <header className="page-head">
+        <div>
+          <h1>Funil de vendas</h1>
+          <p>Acompanhe os negócios por etapa.</p>
+        </div>
+        <form className="new-deal" onSubmit={async (e) => { e.preventDefault(); if (!title) return; await api.createDeal({ title, value: 0 }); setTitle(""); load(); }}>
+          <input aria-label="Título do novo negócio" placeholder="Título do novo negócio" value={title} onChange={(e) => setTitle(e.target.value)} />
+          <button type="submit">Criar negócio</button>
+        </form>
+      </header>
       {alert}
+      <dl className="stats">
+        <div className="panel"><dt>Valor em aberto</dt><dd>{brl(totals.open)}</dd></div>
+        <div className="panel"><dt>Valor ganho</dt><dd>{brl(totals.won)}</dd></div>
+        <div className="panel"><dt>Total de negócios</dt><dd>{totals.count}</dd></div>
+      </dl>
       <div className="board">
         {STAGES.map((s) => {
           const col = deals.filter((d) => d.stage === s);
           return (
-            <div key={s} className={overStage === s ? "col over" : "col"}
+            <div key={s} className={`col stage-${s}${overStage === s ? " over" : ""}`}
               onDragOver={(e) => dragOver(e, s)}
               onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOverStage(null); }}
               onDrop={(e) => drop(e, s)}>
-              <h3>{STAGE_LABEL[s]} <small>{col.length} · {brl(col.reduce((a, d) => a + d.value, 0))}</small></h3>
+              <div className="col-head">
+                <h2>{STAGE_LABEL[s]} <small>{col.length} {col.length === 1 ? "negócio" : "negócios"}</small></h2>
+                <p>{brl(col.reduce((a, d) => a + d.value, 0))}</p>
+              </div>
+              {col.length === 0 && <p className="col-empty">Nenhum negócio</p>}
               {col.map((d) => (
                 <div key={d.id} className="card" draggable
                   onDragStart={(e) => { e.dataTransfer.setData(DEAL_MIME, String(d.id)); e.dataTransfer.effectAllowed = "move"; setDragId(d.id); }}
                   onDragEnd={endDrag}>
                   <button type="button" className="link" onClick={() => setOpenId(d.id)}>{d.title}</button>
                   <span>{brl(d.value)}</span>
-                  <select value={d.stage} onChange={(e) => move(d.id, e.target.value as Stage)}>
+                  <select aria-label={`Etapa de ${d.title}`} value={d.stage} onChange={(e) => move(d.id, e.target.value as Stage)}>
                     {STAGES.map((x) => <option key={x} value={x}>{STAGE_LABEL[x]}</option>)}
                   </select>
                 </div>
