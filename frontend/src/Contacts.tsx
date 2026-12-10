@@ -26,6 +26,8 @@ export function Contacts() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", companyId: "" });
   const [error, setError] = useState("");
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [creating, setCreating] = useState(false);
+  const formOpen = creating || editingId !== null;
   const fileInput = useRef<HTMLInputElement>(null);
   const [importing, setImporting] = useState(false);
   const [result, setResult] = useState<ImportResult | null>(null);
@@ -40,6 +42,7 @@ export function Contacts() {
   function reset() {
     setForm({ name: "", email: "", phone: "", companyId: "" });
     setEditingId(null);
+    setCreating(false);
     setError("");
   }
 
@@ -78,7 +81,15 @@ export function Contacts() {
 
   return (
     <section>
-      <form className="row" onSubmit={save}>
+      <div className="page-head">
+        <div>
+          <h1>Contatos</h1>
+          <p>{contacts.length} cadastrados</p>
+        </div>
+        {!formOpen && <button type="button" onClick={() => setCreating(true)}>Novo contato</button>}
+      </div>
+      {formOpen && (
+      <form className="row panel" onSubmit={save}>
         <input placeholder="Nome" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
         <input placeholder="E-mail" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
         <input placeholder="Telefone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
@@ -87,8 +98,9 @@ export function Contacts() {
           {companies.map((co) => <option key={co.id} value={co.id}>{co.name}</option>)}
         </select>
         <button type="submit">{editingId === null ? "Adicionar" : "Salvar"}</button>
-        {editingId !== null && <button type="button" className="ghost" onClick={reset}>Cancelar</button>}
+        <button type="button" className="ghost" onClick={reset}>Cancelar</button>
       </form>
+      )}
       {error && <p className="err">{error}</p>}
       <div className="import">
         <button type="button" disabled={importing} onClick={() => fileInput.current?.click()}>
@@ -109,6 +121,7 @@ export function Contacts() {
         </div>
       )}
       <input className="search" placeholder="Buscar contato…" value={q} onChange={(e) => setQ(e.target.value)} />
+      <div className="table-wrap">
       <table>
         <thead><tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Empresa</th><th /></tr></thead>
         <tbody>
@@ -123,6 +136,8 @@ export function Contacts() {
           ))}
         </tbody>
       </table>
+      {shown.length === 0 && <p className="empty">Nenhum contato encontrado.</p>}
+      </div>
     </section>
   );
 }

@@ -7,6 +7,8 @@ export function Companies() {
   const [companies, setCompanies] = useState<Company[]>([]);
   const [form, setForm] = useState(EMPTY);
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [creating, setCreating] = useState(false);
+  const formOpen = creating || editingId !== null;
   const [error, setError] = useState("");
 
   const load = () => api.companies().then(setCompanies).catch(() => setError("Não foi possível carregar as empresas."));
@@ -15,6 +17,7 @@ export function Companies() {
   function reset() {
     setForm(EMPTY);
     setEditingId(null);
+    setCreating(false);
     setError("");
   }
 
@@ -47,14 +50,24 @@ export function Companies() {
 
   return (
     <section>
-      <form className="row" onSubmit={save}>
+      <div className="page-head">
+        <div>
+          <h1>Empresas</h1>
+          <p>{companies.length} cadastradas</p>
+        </div>
+        {!formOpen && <button type="button" onClick={() => setCreating(true)}>Nova empresa</button>}
+      </div>
+      {formOpen && (
+      <form className="row panel" onSubmit={save}>
         <input placeholder="Nome da empresa" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
         <input placeholder="Setor" value={form.industry} onChange={(e) => setForm({ ...form, industry: e.target.value })} />
         <input placeholder="Site" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} />
         <button type="submit">{editingId === null ? "Adicionar" : "Salvar"}</button>
-        {editingId !== null && <button type="button" className="ghost" onClick={reset}>Cancelar</button>}
+        <button type="button" className="ghost" onClick={reset}>Cancelar</button>
       </form>
+      )}
       {error && <p className="err">{error}</p>}
+      <div className="table-wrap">
       <table>
         <thead><tr><th>Nome</th><th>Setor</th><th>Site</th><th /></tr></thead>
         <tbody>
@@ -69,6 +82,8 @@ export function Companies() {
           ))}
         </tbody>
       </table>
+      {companies.length === 0 && <p className="empty">Nenhuma empresa cadastrada.</p>}
+      </div>
     </section>
   );
 }
