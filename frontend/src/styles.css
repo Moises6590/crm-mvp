@@ -18,6 +18,7 @@ th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eceff4;
 .board { display: grid; grid-template-columns: repeat(5, minmax(180px, 1fr)); gap: 12px; }
 .col { background: #e9ecf2; border-radius: 8px; padding: 10px; min-height: 200px; }
 .col h3 { margin: 0 0 10px; font-size: 14px; display: flex; flex-direction: column; }
+.col.over { background: #dbe4fb; outline: 2px dashed #3562e0; outline-offset: -2px; }
 .col small { color: #5b6479; font-weight: 400; }
 button.link { background: transparent; color: inherit; padding: 0; text-align: left; font: inherit; font-weight: 700; }
 button.link:hover { text-decoration: underline; }
@@ -31,6 +32,6 @@ textarea { flex: 1; padding: 8px; border: 1px solid #cdd3df; border-radius: 6px;
 .timeline li { background: #fff; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; }
 .timeline small { color: #5b6479; margin-left: 8px; }
 .timeline p { margin: 6px 0 0; white-space: pre-wrap; }
-.card { background: #fff; border-radius: 6px; padding: 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px #0001; }
+.card { background: #fff; border-radius: 6px; padding: 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px #0001; cursor: grab; }
 .logout { margin-left: auto; background: transparent; color: #cbd2e0; }
 .login { max-width: 320px; margin: 12vh auto; display: flex; flex-direction: column; gap: 10px; }
