@@ -51,6 +51,15 @@ test("empresas: criar, editar, vincular contato e excluir", async (t) => {
   assert.equal((await api.contacts()).find((c) => c.id === contact.id)?.company_id, null);
 });
 
+test("importar CSV pelo cliente do front", async (t) => {
+  await start(t);
+
+  const result = await api.importContacts("nome;email\nDavi;davi@davi.example\nAna;ana@acme.example");
+  assert.equal(result.imported, 1);
+  assert.equal(result.failed[0].line, 3);
+  assert.equal((await api.contacts()).length, 4);
+});
+
 test("sair encerra a sessão e avisa o app", async (t) => {
   await start(t);
   let expired = 0;

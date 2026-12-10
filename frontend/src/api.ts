@@ -5,7 +5,9 @@ export type Deal = { id: number; title: string; value: number; stage: Stage; con
 export type ActivityType = "call" | "email" | "meeting" | "note";
 export type Activity = { id: number; type: ActivityType; note: string; deal_id: number; created_at: string };
 
-export const ACTIVITY_TYPES: ActivityType[] = ["call", "email", "meeting", "note"];
+export type ImportResult = { imported: number; failed: { line: number; name: string; reason: string }[] };
+
+export const ACTIVITY_TYPES:ActivityType[] = ["call", "email", "meeting", "note"];
 export const ACTIVITY_LABEL: Record<ActivityType, string> = {
   call: "Ligação", email: "E-mail", meeting: "Reunião", note: "Nota",
 };
@@ -38,6 +40,7 @@ export const api = {
   contacts: () => req<Contact[]>("/contacts"),
   createContact: (c: Partial<Contact>) => req<Contact>("/contacts", { method: "POST", body: JSON.stringify(c) }),
   deleteContact: (id: number) => req<void>(`/contacts/${id}`, { method: "DELETE" }),
+  importContacts: (csv: string) => req<ImportResult>("/contacts/import", { method: "POST", body: JSON.stringify({ csv }) }),
   deals: () => req<Deal[]>("/deals"),
   createDeal: (d: Partial<Deal>) => req<Deal>("/deals", { method: "POST", body: JSON.stringify(d) }),
   moveDeal: (id: number, stage: Stage) => req<Deal>(`/deals/${id}`, { method: "PATCH", body: JSON.stringify({ stage }) }),
