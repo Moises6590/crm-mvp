@@ -2,6 +2,13 @@ export type Company = { id: number; name: string; industry: string | null; websi
 export type Contact = { id: number; name: string; email: string | null; phone: string | null; company_id: number | null };
 export type Stage = "lead" | "qualified" | "proposal" | "won" | "lost";
 export type Deal = { id: number; title: string; value: number; stage: Stage; contact_id: number | null };
+export type ActivityType = "call" | "email" | "meeting" | "note";
+export type Activity = { id: number; type: ActivityType; note: string; deal_id: number; created_at: string };
+
+export const ACTIVITY_TYPES: ActivityType[] = ["call", "email", "meeting", "note"];
+export const ACTIVITY_LABEL: Record<ActivityType, string> = {
+  call: "Ligação", email: "E-mail", meeting: "Reunião", note: "Nota",
+};
 
 export const STAGES: Stage[] = ["lead", "qualified", "proposal", "won", "lost"];
 export const STAGE_LABEL: Record<Stage, string> = {
@@ -22,4 +29,7 @@ export const api = {
   deals: () => req<Deal[]>("/deals"),
   createDeal: (d: Partial<Deal>) => req<Deal>("/deals", { method: "POST", body: JSON.stringify(d) }),
   moveDeal: (id: number, stage: Stage) => req<Deal>(`/deals/${id}`, { method: "PATCH", body: JSON.stringify({ stage }) }),
+  activities: (dealId: number) => req<Activity[]>(`/deals/${dealId}/activities`),
+  createActivity: (dealId: number, a: Pick<Activity, "type" | "note">) =>
+    req<Activity>(`/deals/${dealId}/activities`, { method: "POST", body: JSON.stringify(a) }),
 };
