@@ -2,11 +2,11 @@
 
 Um **CRM** é um programa que ajuda uma empresa a organizar seus clientes e suas vendas: quem são os contatos, em que ponto está cada negociação e o que já foi conversado.
 
-Este é um CRM pequeno, feito como **projeto de estudo de desenvolvimento agêntico**: em vez de escrever o código linha por linha, a pessoa orienta agentes de inteligência artificial (aqui, o [Claude Code](https://claude.com/claude-code)), define regras, aprova as etapas e confere os resultados.
+Fiz este CRM como **projeto de estudo de desenvolvimento agêntico**: em vez de escrever o código linha por linha, orientei agentes de inteligência artificial (o [Claude Code](https://claude.com/claude-code)), defini as regras, aprovei as etapas e conferi os resultados. O código foi escrito pelos agentes, sob a minha direção.
 
-> Todos os nomes, empresas, valores e e-mails são **fictícios**. O projeto foi feito para rodar no seu computador, não para ser colocado na internet.
+> Todos os nomes, empresas, valores e e-mails são **fictícios**. Fiz o projeto para rodar no próprio computador, não para ser colocado na internet.
 
-## Veja as telas
+## As telas
 
 ### Entrada
 ![Tela de login com fundo animado](docs/login.jpg)
@@ -23,6 +23,9 @@ Mostra o valor, o contato e o histórico de conversas.
 
 ### Contatos
 ![Lista de contatos com busca e importação](docs/contatos.jpg)
+
+### Empresas
+![Lista de empresas](docs/empresas.jpg)
 
 ## O que dá para fazer
 | Área | Ações |
@@ -89,13 +92,13 @@ Elisa Teste;elisa@teste.example;+55 11 90000-0000;Nuvem Tech
 ```
 A empresa precisa já estar cadastrada. Limite: 1000 linhas ou 256 KB.
 
-## Como este projeto foi construído
-1. A pessoa pede uma tarefa e aprova o plano.
-2. O agente principal escreve o código e testa.
-3. Algumas partes são entregues a **subagentes**, ajudantes que trabalham cada um na sua tarefa.
-4. O resultado é conferido e anotado, inclusive o que deu errado.
+## Como eu construí este projeto
+1. Eu pedia uma tarefa e aprovava o plano.
+2. O agente principal escrevia o código e testava.
+3. Em algumas partes, pedi **subagentes**, ajudantes que trabalham cada um na sua tarefa.
+4. Eu conferia o resultado, e tudo ficava anotado, inclusive o que deu errado.
 
-| ID | O que o subagente fez | Modelo |
+| ID | Tarefa que passei ao subagente | Modelo |
 |---|---|---|
 | A1 | Revisou a segurança do login | Sonnet |
 | A2 | Arrastar e soltar no funil | Sonnet |
@@ -104,12 +107,12 @@ A empresa precisa já estar cadastrada. Limite: 1000 linhas ou 256 KB.
 | A5 | Visual do funil e do detalhe | Sonnet |
 | A6 | Tela de entrada animada | Sonnet |
 
-Para ver o processo de perto:
-- [`PROCESSO.md`](PROCESSO.md): o diário, com pedidos, decisões e erros
-- [`CLAUDE.md`](CLAUDE.md): as regras que os agentes seguem
+Para ver o meu processo de perto:
+- [`PROCESSO.md`](PROCESSO.md): meu diário, com os pedidos, as decisões e os erros
+- [`CLAUDE.md`](CLAUDE.md): as regras que os agentes seguem no projeto
 - [`CONTEXTO.md`](CONTEXTO.md): o ponto de partida do projeto
 
-**Um exemplo do que o processo pegou:** ao atualizar uma biblioteca, mudar a etapa de um negócio passou a zerar o valor dele. Um teste escrito antes da atualização apontou o erro, e ele foi corrigido.
+**Um exemplo do que esse processo pegou:** ao atualizar uma biblioteca, mudar a etapa de um negócio passou a zerar o valor dele. Um teste escrito antes da atualização apontou o erro, e ele foi corrigido.
 
 ## Para quem é da área
 **Tecnologias:** TypeScript; React e Vite na tela; Fastify, zod e SQLite (`node:sqlite`) no servidor.

@@ -1,11 +1,11 @@
 # Diário do processo agêntico
 
-Como este CRM está sendo desenvolvido com o Claude Code: o pedido, o que o agente fez,
-como foi verificado e o que deu errado. A pessoa decide e aprova; o agente executa e relata.
+Como desenvolvi este CRM com o Claude Code: o que pedi, o que o agente fez,
+como foi verificado e o que deu errado. Eu decido e aprovo; o agente executa e me relata.
 
 O MVP inicial (API, funil e contatos) já estava nos primeiros commits, antes deste diário.
 
-> **Como ler:** cada bloco é uma etapa. "Pedido" é o que a pessoa escreveu, "Agente" é o que a
+> **Como ler:** cada bloco é uma etapa. "Pedido" é o que eu escrevi, "Agente" é o que a
 > inteligência artificial fez, "Verificação" é como se conferiu e "Tropeço" é o que deu errado.
 > Os termos técnicos estão no glossário do [README](README.md#glossário).
 
@@ -124,8 +124,12 @@ Sem teste ainda: geração do `.env`, escuta em 127.0.0.1 e atributos do cookie 
 - **Agente:** reescreveu o README em linguagem simples, com imagens das telas, passo a passo, soluções para
   problemas comuns e glossário.
 
-## Como trabalhamos daqui em diante
-1. Plano curto antes de cada tarefa, aprovado pela pessoa.
+## 2026-12-10 — Texto em primeira pessoa
+- **Pedido:** o texto falava de mim como se fosse outra pessoa; passar para a primeira pessoa.
+- **Agente:** reescreveu o README e a abertura do diário e incluiu a imagem da tela de empresas.
+
+## Como trabalho daqui em diante
+1. Plano curto antes de cada tarefa, aprovado por mim.
 2. Um commit por tarefa, dizendo como foi verificado.
 3. Teste para cada mudança de comportamento.
 4. Uma entrada neste diário, incluindo o que deu errado.
